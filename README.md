@@ -25,6 +25,7 @@ A abertura nativa personalizada deve ser conferida em uma build de desenvolvimen
 ## Como funciona
 
 - Abra ou feche as seções e cada conta para visualizar ou editar seus detalhes.
+- Selecione datas pelo calendário; para contas, o vencimento deve pertencer ao mês selecionado.
 - Erros de preenchimento e confirmações de exclusão são exibidos em uma janela do aplicativo; cancelar uma exclusão mantém os dados.
 - Água, luz, internet e IPTU têm valores e vencimentos independentes em cada mês. Informe o valor e a data de vencimento do mês selecionado e toque em **Salvar**.
 - Adicione outras contas fixas pelo nome: elas aparecem em todos os meses, com valores e pagamentos independentes. Ao excluir uma conta fixa personalizada, seus valores e pagamentos de todos os meses são excluídos.

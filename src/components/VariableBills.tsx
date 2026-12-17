@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 import type { VariableBill } from '../finance';
 import { PLACEHOLDER_COLOR, styles } from '../styles';
-import { BillRow, formatDateInput } from './BillRow';
+import { BillRow } from './BillRow';
+import { DateField } from './DateField';
 import type { Notify } from './Popup';
 import { SectionHeader } from './SectionHeader';
 
@@ -47,9 +48,7 @@ export function VariableBills({ bills, month, today, busy, notify, onAdd, onUpda
         </View>
         <Text style={styles.label}>Vencimento</Text>
         <View style={styles.inputRow}>
-          <TextInput accessibilityLabel="Vencimento da conta avulsa" value={due}
-            onChangeText={text => setDue(formatDateInput(text))} keyboardType="number-pad"
-            placeholder="DD/MM/AAAA" placeholderTextColor={PLACEHOLDER_COLOR} maxLength={10} style={[styles.input, styles.dateInput]} />
+          <DateField label="Vencimento da conta avulsa" value={due} onChange={setDue} month={month} compact />
           <Pressable accessibilityRole="button" disabled={busy} onPress={() => void add()} style={[styles.saveButton, busy && styles.disabled]}>
             <Text style={styles.saveText}>Adicionar</Text>
           </Pressable>

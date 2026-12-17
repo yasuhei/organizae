@@ -5,6 +5,7 @@ import type { Card, installmentFor, Purchase } from '../finance';
 import { PLACEHOLDER_COLOR, styles } from '../styles';
 import { StatusButton } from './BillRow';
 import { CardSettings, LegacyPurchase } from './CardFields';
+import { DateField } from './DateField';
 import type { Notify } from './Popup';
 import { SectionHeader } from './SectionHeader';
 
@@ -71,8 +72,7 @@ export function CreditCard({ card, installments, legacyPurchases, month, today, 
         <TextInput accessibilityLabel="Descrição da compra" value={description} onChangeText={setDescription}
           placeholder="Ex.: Supermercado" placeholderTextColor={PLACEHOLDER_COLOR} maxLength={100} style={styles.input} />
         <Text style={styles.label}>Data da compra</Text>
-        <TextInput accessibilityLabel="Data da compra" value={purchaseDate} onChangeText={setPurchaseDate}
-          placeholder="DD/MM/AAAA" placeholderTextColor={PLACEHOLDER_COLOR} maxLength={10} style={styles.input} />
+        <DateField label="Data da compra" value={purchaseDate} onChange={setPurchaseDate} />
         {card && parseDate(purchaseDate) && (
           <Text style={styles.purchaseMeta}>Primeira parcela: {monthLabel(firstDueMonth(parseDate(purchaseDate)!, card))}.</Text>
         )}

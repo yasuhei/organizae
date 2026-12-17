@@ -3,13 +3,9 @@ import { Pressable, Text, TextInput, View } from 'react-native';
 import { displayDate, money, monthLabel, parseDueDate, parseMoney, paymentStatus } from '../finance';
 import type { Bill } from '../finance';
 import { PLACEHOLDER_COLOR, styles } from '../styles';
+import { DateField } from './DateField';
 import type { Notify } from './Popup';
 import { Chevron } from './SectionHeader';
-
-export function formatDateInput(value: string): string {
-  const digits = value.replace(/\D/g, '').slice(0, 8);
-  return [digits.slice(0, 2), digits.slice(2, 4), digits.slice(4, 8)].filter(Boolean).join('/');
-}
 
 export function StatusButton({ paid, month, today, dueDate, disabled, onPress, name }: {
   paid: boolean; month: string; today: string; dueDate?: string; disabled: boolean; onPress: () => void; name: string;
@@ -82,9 +78,7 @@ export function BillRow({ name, bill, month, today, busy, onSave, onToggle, onDe
             keyboardType="decimal-pad"
             style={[styles.input, styles.compactInput]}
           />
-          <TextInput accessibilityLabel={`Vencimento de ${name}`} value={due}
-            onChangeText={text => setDue(formatDateInput(text))} keyboardType="number-pad"
-            placeholder="DD/MM/AAAA" placeholderTextColor={PLACEHOLDER_COLOR} maxLength={10} style={[styles.input, styles.dateInput]} />
+          <DateField label={`Vencimento de ${name}`} value={due} onChange={setDue} month={month} compact />
           <Pressable accessibilityRole="button" accessibilityLabel={`Salvar ${name}`} disabled={busy} onPress={save} style={[styles.saveButton, busy && styles.disabled]}>
             <Text style={styles.saveText}>Salvar</Text>
           </Pressable>

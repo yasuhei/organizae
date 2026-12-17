@@ -3,6 +3,7 @@ import { Pressable, Text, TextInput, View } from 'react-native';
 import { money, monthLabel, parseDate } from '../finance';
 import type { Card, Purchase } from '../finance';
 import { PLACEHOLDER_COLOR, styles } from '../styles';
+import { DateField } from './DateField';
 import type { Notify } from './Popup';
 
 export function CardSettings({ card, busy, onSave, notify }: {
@@ -60,8 +61,7 @@ export function LegacyPurchase({ purchase, busy, hasCard, onSave, notify }: {
       <Text style={styles.purchaseMeta}>Primeira parcela atual: {monthLabel(purchase.startMonth)} · {money(purchase.totalCents)}</Text>
       <Text style={styles.label}>Data da compra</Text>
       <View style={styles.inputRow}>
-        <TextInput accessibilityLabel={`Data da compra ${purchase.description}`} value={date} onChangeText={setDate}
-          placeholder="DD/MM/AAAA" placeholderTextColor={PLACEHOLDER_COLOR} maxLength={10} style={[styles.input, styles.flex]} />
+        <DateField label={`Data da compra ${purchase.description}`} value={date} onChange={setDate} />
         <Pressable accessibilityRole="button" disabled={busy || !hasCard} onPress={submit} style={[styles.saveButton, (busy || !hasCard) && styles.disabled]}>
           <Text style={styles.saveText}>Salvar</Text>
         </Pressable>
