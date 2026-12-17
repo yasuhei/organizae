@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Organizaê",
+    "slug": "minhas-contas",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {},
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#f8f6fc",
+          "image": "./assets/organizae-logo.png",
+          "imageWidth": 300,
+          "resizeMode": "contain"
+        }
+      ]
+    ]
+  }
+}
